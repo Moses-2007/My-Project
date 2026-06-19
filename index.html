@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TemplateCraft Studio - Premium Client-Side Text Editor</title>
+    <!-- Google Fonts for modern typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons for premium visual buttons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="logo-area">
+            <div class="logo-icon">
+                <i data-lucide="file-edit"></i>
+            </div>
+            <div class="logo-text">
+                <h1>TemplateCraft <span>Studio</span></h1>
+                <p>Dynamic Placeholder Editor</p>
+            </div>
+        </div>
+        <div class="header-actions">
+            <!-- Preset Selector -->
+            <div class="preset-container">
+                <label for="preset-select" class="sr-only">Choose a Preset</label>
+                <select id="preset-select" class="preset-select">
+                    <option value="" disabled selected>Load Preset...</option>
+                    <option value="welcome-email">Welcome Email</option>
+                    <option value="shipping-conf">Shipping Confirmation</option>
+                    <option value="project-update">Project Status Update</option>
+                </select>
+            </div>
+            <!-- Theme Toggle -->
+            <button id="theme-toggle" class="theme-btn" aria-label="Toggle dark/light theme">
+                <i data-lucide="sun" class="sun-icon"></i>
+                <i data-lucide="moon" class="moon-icon"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="app-container">
+        <div class="workspace-grid">
+            <!-- Left Panel: Text Editor & Placeholder Inputs -->
+            <div class="editor-panel">
+                <!-- Text Editor Card -->
+                <div class="card editor-card">
+                    <div class="card-header">
+                        <div class="card-title-group">
+                            <i data-lucide="code-2" class="header-icon text-primary"></i>
+                            <h2>1. Template Editor</h2>
+                        </div>
+                        <span class="char-counter" id="char-counter">0 characters</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="textarea-wrapper">
+                            <textarea id="template-editor" placeholder="Enter template text here... Use {{variable_name}} syntax for dynamic placeholders." spellcheck="false"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dynamic Placeholders Card -->
+                <div class="card placeholders-card">
+                    <div class="card-header">
+                        <div class="card-title-group">
+                            <i data-lucide="sliders" class="header-icon text-accent"></i>
+                            <h2>2. Placeholders</h2>
+                        </div>
+                        <span class="badge" id="variables-count">0 Detected</span>
+                    </div>
+                    <div class="card-body">
+                        <!-- Placeholder Search/Filter -->
+                        <div class="search-box-wrapper" id="search-box-wrapper" style="display: none;">
+                            <i data-lucide="search" class="search-icon"></i>
+                            <input type="text" id="variable-search" placeholder="Filter variables..." aria-label="Filter variables">
+                        </div>
+                        <form id="placeholders-form" class="placeholders-form" onsubmit="event.preventDefault();">
+                            <!-- Placeholder inputs will be dynamically generated here -->
+                            <div class="empty-state" id="placeholders-empty">
+                                <i data-lucide="sparkles"></i>
+                                <p>No placeholders detected yet. Use the <code>{{placeholder_name}}</code> syntax in the editor to define fields dynamically.</p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel: Preview Area & Core Action Panel -->
+            <div class="preview-panel">
+                <!-- Preview Output Card -->
+                <div class="card preview-card">
+                    <div class="card-header">
+                        <div class="card-title-group">
+                            <i data-lucide="eye" class="header-icon text-success"></i>
+                            <h2>3. Preview Output</h2>
+                        </div>
+                        <span class="status-indicator" id="preview-status">
+                            <span class="status-dot"></span>
+                            <span class="status-text">Draft</span>
+                        </span>
+                    </div>
+                    <div class="card-body">
+                        <div id="preview-output" class="preview-output"></div>
+                        <div class="empty-state" id="preview-empty">
+                            <i data-lucide="eye-off"></i>
+                            <p>No preview generated yet. Fill in all placeholder values and click <strong>Preview Output</strong>.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Actions Card -->
+                <div class="card actions-card">
+                    <div class="card-body action-buttons">
+                        <button id="btn-detect" class="btn btn-outline" title="Manually scan for placeholders">
+                            <i data-lucide="scan-line"></i>
+                            <span>Detect Placeholders</span>
+                        </button>
+                        <button id="btn-preview" class="btn btn-primary" title="Compile template with values">
+                            <i data-lucide="play"></i>
+                            <span>Preview Output</span>
+                        </button>
+                        <button id="btn-copy" class="btn btn-success" disabled title="Copy compiled preview to clipboard">
+                            <i data-lucide="copy"></i>
+                            <span>Copy Output</span>
+                        </button>
+                        <button id="btn-clear" class="btn btn-danger" title="Clear all editor data and inputs">
+                            <i data-lucide="trash-2"></i>
+                            <span>Clear All</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Toast Notifications Container -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
